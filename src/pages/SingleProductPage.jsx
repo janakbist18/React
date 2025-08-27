@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom"
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { CounterContext } from "../context/CreateContext";
 
 
 const SingleProductPage = () => {
@@ -10,7 +11,9 @@ const [product,setProduct] = useState(null)
 const [isLoading,setIsLoading] = useState(false)
 const [error,setError] = useState('')
 
-const [count,setCounter] = useState(0)
+// const [count,setCounter] = useState(0)
+
+const {count, increment, decrement} = useContext(CounterContext)
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -40,9 +43,9 @@ const [count,setCounter] = useState(0)
     <div className="max-w-6xl mx-auto my-10">
       <h1>{product?.title}</h1>
       {/* <img src={product?.images[0]} alt={product?.title} className="mb-4 rounded-md" loading="lazy" /> */}
-      <button className="bg-teal-500 text-white px-4 py-2 rounded-md">add</button>
+      <button onClick={increment} className="bg-teal-500 text-white px-4 py-2 rounded-md">add</button>
       <p>quantity: {count}</p>
-      <button className="bg-teal-500 text-white px-4 py-2 rounded-md">subtract</button>
+      <button onClick={decrement} className="bg-teal-500 text-white px-4 py-2 rounded-md">subtract</button>
     </div>
   )
 }
